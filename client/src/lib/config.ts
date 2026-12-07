@@ -18,7 +18,7 @@ export function buildAppConfig(env: Partial<ImportMetaEnv>) {
   return {
     apiBaseUrl: (env.VITE_API_BASE_URL ?? "").replace(/\/+$/, ""),
     watermarkDomain:
-      env.VITE_APP_WATERMARK_DOMAIN?.trim() || "commitreceipt.vercel.app",
+      env.VITE_APP_WATERMARK_DOMAIN?.trim() || "commit-receipt.vercel.app",
     makerName: env.VITE_MAKER_NAME?.trim() || "Aditya",
     makerXHandle: env.VITE_MAKER_X_HANDLE?.trim() || "",
     portfolioUrl: resolveHttpUrl(configuredPortfolio, DEFAULT_PORTFOLIO_URL),

@@ -29,7 +29,7 @@ describe("ReceiptCard", () => {
       screen.getByText("[ DIAGNOSIS: ACCIDENTAL OPEN-SOURCE CELEBRITY ]")
     ).toBeInTheDocument();
     expect(screen.getByText(SAMPLE_RECEIPT.barcodeCode)).toBeInTheDocument();
-    expect(screen.getByText("commitreceipt.vercel.app")).toBeInTheDocument();
+    expect(screen.getByText("commit-receipt.vercel.app")).toBeInTheDocument();
 
     // Ensure zero external <img> tags inside receipt DOM (CORS-safe PNG export)
     expect(container.querySelectorAll("img")).toHaveLength(0);
