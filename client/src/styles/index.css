@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-desk: #E8E4DA;
+    --bg-surface: #F4F1EA;
+    --paper-thermal: #F7F5EE;
+    --ink-primary: #18181B;
+    --ink-secondary: #57534E;
+    --ink-muted: #78716C;
+    --accent-primary: #D94826;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-desk);
+    color: var(--ink-primary);
+    font-family: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.desk-backdrop {
+  background-color: #E8E4DA;
+  background-image: radial-gradient(rgba(24, 24, 27, 0.065) 1px, transparent 0);
+  background-size: 20px 20px;
+}
