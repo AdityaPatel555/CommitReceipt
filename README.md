@@ -145,9 +145,12 @@ Import the repository using `render.yaml` (or create a Web Service from repo roo
   - `ALLOWED_ORIGIN=https://<your-vercel-app>.vercel.app` (no trailing slash)
 
 ### 2. Frontend on Vercel (Free Hobby Tier)
-Import the repository using `vercel.json` (leave Root Directory as `.`):
-- **Build Command:** `npm run build:client`
-- **Output Directory:** `client/dist`
+Import the repository using the root `vercel.json` (**leave Root Directory blank / `.`**, do **not** set it to `client`, because `vercel.json` overrides dashboard build settings and `@commitreceipt/shared` is resolved via root npm workspaces):
+- **Root Directory:** `.` *(blank / repository root)*
+- **Framework Preset:** `Other` *(controlled via `vercel.json` `"framework": null`)*
+- **Install Command:** `npm install --include=dev` *(controlled via `vercel.json`)*
+- **Build Command:** `npm run build:client` *(controlled via `vercel.json`)*
+- **Output Directory:** `client/dist` *(controlled via `vercel.json`)*
 - **Environment Variables:**
   - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com` (no trailing slash)
   - `VITE_APP_WATERMARK_DOMAIN=<your-vercel-app>.vercel.app`
