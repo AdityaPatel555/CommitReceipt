@@ -2,6 +2,9 @@
 
 Paste any public GitHub username or repository URL and print a brutally honest, downloadable crumpled thermal-paper receipt summarizing public coding stats (`PUBLIC REPOS`, `STARS EARNED`, `TOP LANGUAGE`, `COMMITS`, `AFTER MIDNIGHT (00-05)`, `WEEKEND COMMITS`, `LONGEST STREAK`, `EST. COFFEES`, `SUBTOTAL HRS`, and `TOTAL MRR: $0.00`).
 
+- **GitHub Repository:** https://github.com/AdityaPatel555/CommitReceipt
+- **Creator Portfolio:** https://aditya-patel-portfolio-jvsl.onrender.com/
+
 ---
 
 ## Architecture & Tech Stack
@@ -86,6 +89,7 @@ npm install
   cp client/.env.example client/.env
   ```
   - Leave `VITE_API_BASE_URL` blank locally so Vite proxies `/api/*` to `http://localhost:3001`.
+  - `VITE_PORTFOLIO_URL` and `VITE_GITHUB_REPO_URL` default to Aditya's portfolio (`https://aditya-patel-portfolio-jvsl.onrender.com/`) and this GitHub repository (`https://github.com/AdityaPatel555/CommitReceipt`).
 
 ### 3. Run Both Servers
 ```bash
@@ -149,4 +153,5 @@ Import the repository using `vercel.json` (leave Root Directory as `.`):
   - `VITE_APP_WATERMARK_DOMAIN=<your-vercel-app>.vercel.app`
   - `VITE_MAKER_NAME=Aditya`
   - `VITE_MAKER_X_HANDLE=` *(optional)*
-  - `VITE_LABS_URL=` *(optional; defaults to built-in `/labs` route)*
+  - `VITE_PORTFOLIO_URL=https://aditya-patel-portfolio-jvsl.onrender.com/` *(optional override for creator portfolio links)*
+  - `VITE_GITHUB_REPO_URL=https://github.com/AdityaPatel555/CommitReceipt` *(optional override for the GitHub Star CTA)*
