@@ -5,6 +5,7 @@ node_modules/
 dist/
 coverage/
 .vite/
+*.tsbuildinfo
 
 # Environment files (never commit secrets)
 .env
