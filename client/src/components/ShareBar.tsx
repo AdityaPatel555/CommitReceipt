@@ -73,7 +73,7 @@ export function ShareBar({
           type="button"
           onClick={onDownloadPng}
           disabled={isLoading || isExporting}
-          className="col-span-2 inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-semibold tracking-tight text-[#F7F5EE] transition-colors hover:bg-[#D94826] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+          className="col-span-2 inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-semibold tracking-tight text-[#F7F5EE] transition-colors hover:bg-[#B83B1D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isExporting ? (
             <>
@@ -98,8 +98,14 @@ export function ShareBar({
           target="_blank"
           rel="noopener noreferrer"
           aria-disabled={isLoading ? "true" : undefined}
+          tabIndex={isLoading ? -1 : undefined}
+          onClick={(event) => {
+            if (isLoading) {
+              event.preventDefault();
+            }
+          }}
           className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-stone-300 bg-[#F4F1EA] px-3.5 py-2.5 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-900 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826] ${
-            receipt.isSample ? "opacity-85" : ""
+            isLoading ? "pointer-events-none opacity-60" : receipt.isSample ? "opacity-85" : ""
           }`}
         >
           <Share2 className="h-4 w-4" aria-hidden="true" />

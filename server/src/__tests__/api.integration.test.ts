@@ -168,11 +168,14 @@ describe("Receipt API integration", () => {
 
     await request(miniApp)
       .get("/api/receipt/octocat")
-      .set("Authorization", "Bearer super-secret-token");
+      .set("Authorization", "Bearer super-secret-token")
+      .set("X-Forwarded-For", "203.0.113.42");
 
     expect(logs).toHaveLength(1);
     const serialized = JSON.stringify(logs[0]);
     expect(serialized).not.toContain("super-secret-token");
+    expect(serialized).not.toContain("203.0.113.42");
+    expect(logs[0]).not.toHaveProperty("ip");
     expect(logs[0]).toMatchObject({
       event: "http_request",
       method: "GET",
@@ -180,5 +183,27 @@ describe("Receipt API integration", () => {
       statusCode: 200,
       cacheStatus: "MISS",
     });
+  });
+
+  it("includes Helmet security headers and never leaks GITHUB_TOKEN in responses", async () => {
+    const secretToken = "ghp_super_secret_audit_token_12345";
+    const env = loadEnv({
+      NODE_ENV: "production",
+      GITHUB_TOKEN: secretToken,
+      ALLOWED_ORIGIN: "https://commitreceipt.vercel.app",
+    });
+    const app = createApp({ env, githubClient: makeMockClient() });
+
+    const healthRes = await request(app).get("/api/health");
+    expect(healthRes.status).toBe(200);
+    expect(healthRes.headers["x-content-type-options"]).toBe("nosniff");
+    expect(healthRes.headers["x-frame-options"]).toBe("SAMEORIGIN");
+    expect(healthRes.headers["referrer-policy"]).toBe("no-referrer");
+    expect(JSON.stringify(healthRes.body)).not.toContain(secretToken);
+
+    const receiptRes = await request(app).get("/api/receipt/torvalds");
+    expect(receiptRes.status).toBe(200);
+    expect(JSON.stringify(receiptRes.body)).not.toContain(secretToken);
+    expect(JSON.stringify(receiptRes.headers)).not.toContain(secretToken);
   });
 });

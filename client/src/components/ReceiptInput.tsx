@@ -50,7 +50,7 @@ export function ReceiptInput({
           <div className="relative flex-1">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm font-bold text-stone-400"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm font-bold text-stone-500"
             >
               @
             </span>
@@ -67,7 +67,7 @@ export function ReceiptInput({
               placeholder="GitHub username or owner/repo"
               aria-invalid={errorMessage ? "true" : "false"}
               aria-describedby={errorMessage ? "receipt-error-banner" : undefined}
-              className={`min-h-[46px] w-full rounded-lg border-2 bg-white py-3 pl-8 pr-4 font-mono text-sm text-zinc-900 shadow-sm transition-colors placeholder:text-stone-400 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826] ${
+              className={`min-h-[46px] w-full rounded-lg border-2 bg-white py-3 pl-8 pr-4 font-mono text-sm text-zinc-900 shadow-sm transition-colors placeholder:text-stone-500 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826] ${
                 errorMessage
                   ? "border-red-600/80 focus:border-red-700"
                   : "border-zinc-900/20 focus:border-zinc-900"
@@ -78,7 +78,7 @@ export function ReceiptInput({
           <button
             type="submit"
             disabled={isSubmitDisabled}
-            className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 py-3 text-sm font-semibold tracking-tight text-[#F7F5EE] transition-colors hover:bg-[#D94826] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 py-3 text-sm font-semibold tracking-tight text-[#F7F5EE] transition-colors hover:bg-[#B83B1D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isLoading ? (
               <>
@@ -107,7 +107,7 @@ export function ReceiptInput({
             type="button"
             disabled={isLoading || isCooldownActive}
             onClick={() => onQuickTry(handle)}
-            className="inline-flex min-h-[44px] items-center rounded-full border border-stone-300 bg-[#F4F1EA] px-3.5 py-2 font-mono text-xs text-stone-700 transition-colors hover:border-[#D94826] hover:text-[#D94826] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-[44px] items-center rounded-full border border-stone-300 bg-[#F4F1EA] px-3.5 py-2 font-mono text-xs text-stone-700 transition-colors hover:border-[#A33217] hover:text-[#A33217] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826] disabled:cursor-not-allowed disabled:opacity-50"
           >
             @{handle}
           </button>

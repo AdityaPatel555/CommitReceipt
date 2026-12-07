@@ -22,7 +22,7 @@ export function LabsPage() {
       <div className="mx-auto max-w-3xl">
         <Link
           to="/"
-          className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-zinc-900 transition-colors hover:text-[#D94826] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-zinc-900 transition-colors hover:text-[#A33217] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to CommitReceipt</span>
@@ -49,7 +49,7 @@ export function LabsPage() {
               href={`https://x.com/${encodeURIComponent(normalizedXHandle)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex min-h-[44px] items-center gap-1 font-mono text-xs font-semibold text-zinc-800 underline decoration-stone-400 underline-offset-4 hover:text-[#D94826] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826]"
+              className="mt-3 inline-flex min-h-[44px] items-center gap-1 font-mono text-xs font-semibold text-zinc-800 underline decoration-stone-400 underline-offset-4 hover:text-[#A33217] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826]"
             >
               <span>Follow @{normalizedXHandle} on X</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -83,7 +83,7 @@ export function LabsPage() {
                 </div>
 
                 {project.href ? (
-                  <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#D94826]">
+                  <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#A33217]">
                     <span>Open app</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </div>

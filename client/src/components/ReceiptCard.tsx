@@ -78,7 +78,7 @@ export function ReceiptCard({
 
       <div className="thermal-receipt-surface px-5 py-4 text-[#1A1A1A]">
         {receipt.isSample ? (
-          <div className="mb-3 border border-dashed border-[#D94826]/75 bg-[#D94826]/10 px-2 py-1 text-center text-[11px] font-bold tracking-[0.14em] text-[#D94826]">
+          <div className="mb-3 border border-dashed border-[#A33217]/75 bg-[#A33217]/10 px-2 py-1 text-center text-[11px] font-bold tracking-[0.14em] text-[#A33217]">
             *** SAMPLE RECEIPT ***
           </div>
         ) : null}
@@ -177,10 +177,10 @@ export function ReceiptCard({
           <p className="text-[11px] tracking-[0.04em] text-[#57534E]">
             NO REFUNDS ON WASTED WEEKENDS.
           </p>
-          <p className="pt-1 text-[10px] tracking-[0.05em] text-[#78716C]">
+          <p className="pt-1 text-[10px] tracking-[0.05em] text-[#57534E]">
             {receipt.dataScopeNote}
           </p>
-          <p className="text-[10px] font-medium tracking-[0.08em] text-[#78716C]">
+          <p className="text-[10px] font-medium tracking-[0.08em] text-[#57534E]">
             {appConfig.watermarkDomain}
           </p>
         </footer>

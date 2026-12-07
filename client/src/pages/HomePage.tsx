@@ -158,7 +158,7 @@ export function HomePage() {
               }}
             />
 
-            <p className="mt-4 font-mono text-[11px] text-stone-500">
+            <p className="mt-4 font-mono text-[11px] text-stone-600">
               Zero login · Zero OAuth · Strictly public GitHub activity
             </p>
           </section>

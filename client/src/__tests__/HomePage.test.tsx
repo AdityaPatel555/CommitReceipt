@@ -209,4 +209,84 @@ describe("HomePage interactive flows", () => {
     ).toBeInTheDocument();
     expect(input.value).toBe("ghost-user-404");
   });
+
+  it("supports Repo Mode deep link and enforces 429 rate-limit cooldown countdown", async () => {
+    window.history.pushState({}, "", "/?repo=vercel/next.js");
+    const repoData: ReceiptData = {
+      ...createLiveReceipt("vercel-next.js"),
+      mode: "repo",
+      dataScopeNote: "PUBLIC REPO · LAST 100 COMMITS",
+      subject: {
+        displayName: "vercel/next.js",
+        handle: "vercel/next.js",
+        slug: "vercel-next.js",
+        profileUrl: "https://github.com/vercel/next.js",
+      },
+      metrics: [
+        { key: "starsEarned", label: "STARS EARNED", displayValue: "144,000", numericValue: 144000 },
+        { key: "forks", label: "FORKS", displayValue: "32,000", numericValue: 32000 },
+        { key: "openIssues", label: "OPEN ISSUES", displayValue: "4,100", numericValue: 4100 },
+        { key: "commits", label: "RECENT COMMITS", displayValue: "100+", numericValue: 100 },
+      ],
+    };
+
+    const fetchSpy = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("/api/health")) {
+        return new Response(JSON.stringify({ status: "ok" }), { status: 200 });
+      }
+      if (url.includes("/api/receipt/repo/vercel/next.js")) {
+        return new Response(JSON.stringify(repoData), { status: 200 });
+      }
+      if (url.includes("/api/receipt/spammer")) {
+        return new Response(
+          JSON.stringify({
+            error: {
+              code: "RATE_LIMITED",
+              message: "Rate limited",
+              retryAfterSeconds: 2,
+            },
+          }),
+          { status: 429 }
+        );
+      }
+      throw new Error(`Unexpected URL: ${url}`);
+    });
+    globalThis.fetch = fetchSpy as unknown as typeof fetch;
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText("REPO: vercel/next.js")).toBeInTheDocument();
+    });
+
+    const input = screen.getByLabelText(/github username or repository url/i);
+    fireEvent.change(input, { target: { value: "spammer" } });
+    fireEvent.submit(input.closest("form")!);
+
+    await waitFor(() => {
+      expect(screen.getByText(/easy there, speed printer/i)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /wait 2s/i })).toBeDisabled();
+    });
+  });
+
+  it("keeps ShareBar buttons outside the exported receipt card element", () => {
+    globalThis.fetch = vi.fn(
+      async () => new Response("{}", { status: 200 })
+    ) as unknown as typeof fetch;
+
+    render(<App />);
+
+    const receiptArticle = screen.getByRole("article", {
+      name: /thermal receipt for @torvalds/i,
+    });
+    const exportWrapper = receiptArticle.parentElement!;
+    const downloadBtn = screen.getByRole("button", { name: /download png/i });
+    const shareXLink = screen.getByRole("link", { name: /share on x/i });
+    const copyBtn = screen.getByRole("button", { name: /copy link/i });
+
+    expect(exportWrapper.contains(downloadBtn)).toBe(false);
+    expect(exportWrapper.contains(shareXLink)).toBe(false);
+    expect(exportWrapper.contains(copyBtn)).toBe(false);
+  });
 });
