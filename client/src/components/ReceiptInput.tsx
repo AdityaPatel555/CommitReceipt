@@ -64,7 +64,7 @@ export function ReceiptInput({
               spellCheck={false}
               value={value}
               onChange={(event) => onChange(event.target.value)}
-              placeholder="Enter GitHub username or owner/repo..."
+              placeholder="GitHub username or owner/repo"
               aria-invalid={errorMessage ? "true" : "false"}
               aria-describedby={errorMessage ? "receipt-error-banner" : undefined}
               className={`min-h-[46px] w-full rounded-lg border-2 bg-white py-3 pl-8 pr-4 font-mono text-sm text-zinc-900 shadow-sm transition-colors placeholder:text-stone-400 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826] ${

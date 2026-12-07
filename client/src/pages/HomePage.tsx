@@ -14,22 +14,21 @@ export function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [inputValue, setInputValue] = useState("");
   const exportRef = useRef<HTMLDivElement | null>(null);
-  const lastHandledDeepLinkRef = useRef<string | null>(null);
+  const lastCompletedDeepLinkRef = useRef<string | null>(null);
 
   const { isExporting, exportStatus, exportError, exportPng, clearExportError } =
     usePngExport();
 
   const handleReceiptSuccess = useCallback(
-    (data: ReceiptData, _target: ValidTarget) => {
+    (data: ReceiptData, target: ValidTarget) => {
       if (data.mode === "repo") {
-        const key = `repo:${data.subject.handle}`;
-        lastHandledDeepLinkRef.current = key;
+        lastCompletedDeepLinkRef.current = `repo:${data.subject.handle.toLowerCase()}`;
         setSearchParams({ repo: data.subject.handle }, { replace: false });
       } else {
-        const key = `u:${data.subject.slug}`;
-        lastHandledDeepLinkRef.current = key;
+        lastCompletedDeepLinkRef.current = `u:${data.subject.slug.toLowerCase()}`;
         setSearchParams({ u: data.subject.slug }, { replace: false });
       }
+      void target;
     },
     [setSearchParams]
   );
@@ -57,23 +56,23 @@ export function HomePage() {
   useEffect(() => {
     const rawQuery = repoParam || userParam;
     const key = repoParam
-      ? `repo:${repoParam}`
+      ? `repo:${repoParam.toLowerCase()}`
       : userParam
-        ? `u:${userParam}`
+        ? `u:${userParam.toLowerCase()}`
         : "";
 
     if (!key) {
-      lastHandledDeepLinkRef.current = null;
+      lastCompletedDeepLinkRef.current = null;
       return;
     }
 
-    if (lastHandledDeepLinkRef.current === key) {
+    if (lastCompletedDeepLinkRef.current === key) {
       return;
     }
 
-    lastHandledDeepLinkRef.current = key;
     const normalized = normalizeGitHubInput(rawQuery);
     if (!normalized.ok) {
+      lastCompletedDeepLinkRef.current = key;
       setInputValue(rawQuery);
       setValidationError(normalized.message);
       return;

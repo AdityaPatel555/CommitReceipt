@@ -1,3 +1,4 @@
+import { StrictMode } from "react";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ReceiptData } from "@commitreceipt/shared";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -144,11 +145,16 @@ describe("HomePage interactive flows", () => {
     });
     globalThis.fetch = fetchSpy as unknown as typeof fetch;
 
-    render(<App />);
+    render(
+      <StrictMode>
+        <App />
+      </StrictMode>
+    );
 
     await waitFor(() => {
       expect(screen.getByText("CUSTOMER: @octocat")).toBeInTheDocument();
     });
+    expect(screen.queryByText("*** SAMPLE RECEIPT ***")).not.toBeInTheDocument();
   });
 
   it("shows 3.5s cold-start message while waiting and preserves input on 404 error", async () => {

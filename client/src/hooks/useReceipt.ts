@@ -55,7 +55,9 @@ export function useReceipt(options: UseReceiptOptions = {}): UseReceiptResult {
 
   useEffect(() => {
     return () => {
-      abortRef.current?.abort();
+      const activeController = abortRef.current;
+      abortRef.current = null;
+      activeController?.abort();
       clearColdStartTimer();
     };
   }, [clearColdStartTimer]);
@@ -105,10 +107,17 @@ export function useReceipt(options: UseReceiptOptions = {}): UseReceiptResult {
         setViewState("ready");
         onSuccessRef.current?.(data, target);
       } catch (error) {
+        if (abortRef.current !== controller) {
+          return;
+        }
         if (
           controller.signal.aborted ||
           (error instanceof Error && error.name === "AbortError")
         ) {
+          clearColdStartTimer();
+          setViewState((prev) =>
+            prev === "loading" || prev === "coldStartSlow" ? "sample" : prev
+          );
           return;
         }
 
