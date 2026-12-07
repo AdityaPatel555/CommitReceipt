@@ -4,7 +4,12 @@ import { LabsPage } from "./pages/LabsPage";
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter
+      future={{
+        v7_startTransition: true,
+        v7_relativeSplatPath: true,
+      }}
+    >
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/labs" element={<LabsPage />} />
