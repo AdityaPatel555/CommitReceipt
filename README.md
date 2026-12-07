@@ -8,7 +8,9 @@ Paste any public GitHub username or repo URL and get a brutally honest, crumpled
 
 👉 **[Print your receipt live at commit-receipt.vercel.app](https://commit-receipt.vercel.app/)**
 
-![CommitReceipt web app showing a printed thermal-paper GitHub coding receipt](docs/screenshot.jpg)
+| Paste any username or repo | Get your thermal receipt |
+| :---: | :---: |
+| ![CommitReceipt input screen](docs/hero.png) | ![CommitReceipt printed thermal-paper receipt](docs/receipt.jpg) |
 
 ---
 
