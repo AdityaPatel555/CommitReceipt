@@ -3,6 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        var key = "commitreceipt-theme";
+        var theme = null;
+        try {
+          var saved = window.localStorage.getItem(key);
+          if (saved === "light" || saved === "dark") {
+            theme = saved;
+          }
+        } catch (e) {}
+        if (!theme && window.matchMedia) {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        var resolved = theme === "dark" ? "dark" : "light";
+        document.documentElement.classList.toggle("dark", resolved === "dark");
+        document.documentElement.style.colorScheme = resolved;
+      })();
+    </script>
     <title>CommitReceipt — Print Your GitHub Suffering</title>
     <meta
       name="description"
@@ -28,7 +49,7 @@
       crossorigin="anonymous"
     />
   </head>
-  <body class="bg-[#E8E4DA] text-zinc-900 antialiased selection:bg-[#D94826]/20 selection:text-zinc-900">
+  <body class="bg-[var(--bg-desk)] text-[var(--ink-primary)] antialiased transition-colors duration-200 motion-reduce:transition-none selection:bg-[#D94826]/20 selection:text-[var(--ink-primary)] dark:selection:bg-[#D94826]/35">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

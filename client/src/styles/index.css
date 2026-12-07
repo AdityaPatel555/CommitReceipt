@@ -5,12 +5,60 @@
 @layer base {
   :root {
     --bg-desk: #E8E4DA;
+    --desk-dot: rgba(24, 24, 27, 0.065);
     --bg-surface: #F4F1EA;
+    --bg-surface-elevated: #F7F5EE;
+    --bg-surface-hover: #FFFFFF;
+    --bg-input: #FFFFFF;
+    --border-subtle: rgba(214, 211, 209, 0.8);
+    --border-card: #D6D3D1;
+    --border-card-hover: rgba(24, 24, 27, 0.5);
+    --border-pill: rgba(168, 162, 158, 0.5);
     --paper-thermal: #F7F5EE;
     --ink-primary: #18181B;
     --ink-secondary: #57534E;
-    --ink-muted: #78716C;
+    --ink-tertiary: #44403C;
+    --ink-muted: #57534E;
+    --ink-placeholder: #78716C;
     --accent-primary: #D94826;
+    --accent-hover: #B83B1D;
+    --accent-text: #A33217;
+    --focus-ring: #D94826;
+    --btn-primary-bg: #18181B;
+    --btn-primary-text: #F7F5EE;
+    --btn-primary-hover-bg: #B83B1D;
+    --btn-primary-hover-text: #F7F5EE;
+    --toggle-active-bg: #18181B;
+    --toggle-active-text: #F7F5EE;
+  }
+
+  .dark {
+    --bg-desk: #111113;
+    --desk-dot: rgba(244, 241, 234, 0.06);
+    --bg-surface: #1A1A1F;
+    --bg-surface-elevated: #232329;
+    --bg-surface-hover: #27272E;
+    --bg-input: #16161A;
+    --border-subtle: rgba(63, 63, 70, 0.7);
+    --border-card: #2E2E36;
+    --border-card-hover: rgba(244, 241, 234, 0.45);
+    --border-pill: #34343D;
+    --paper-thermal: #F7F5EE;
+    --ink-primary: #F4F1EA;
+    --ink-secondary: #B5B0A8;
+    --ink-tertiary: #D6D2C9;
+    --ink-muted: #98938B;
+    --ink-placeholder: #8E8981;
+    --accent-primary: #D94826;
+    --accent-hover: #B83B1D;
+    --accent-text: #F07354;
+    --focus-ring: #EE6A4B;
+    --btn-primary-bg: #F4F1EA;
+    --btn-primary-text: #18181B;
+    --btn-primary-hover-bg: #B83B1D;
+    --btn-primary-hover-text: #F7F5EE;
+    --toggle-active-bg: #2D2D34;
+    --toggle-active-text: #F4F1EA;
   }
 
   html,
@@ -22,8 +70,8 @@
 }
 
 .desk-backdrop {
-  background-color: #E8E4DA;
-  background-image: radial-gradient(rgba(24, 24, 27, 0.065) 1px, transparent 0);
+  background-color: var(--bg-desk);
+  background-image: radial-gradient(var(--desk-dot) 1px, transparent 0);
   background-size: 20px 20px;
 }
 

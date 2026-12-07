@@ -67,7 +67,7 @@ export function ReceiptCard({
     <article
       key={animateKey}
       aria-label={`Thermal receipt for ${receipt.subject.handle}`}
-      className={`receipt-print-enter mx-auto w-full max-w-[376px] transition-opacity duration-200 ${
+      className={`receipt-print-enter mx-auto w-full max-w-[376px] text-[#1A1A1A] transition-opacity duration-200 ${
         dimmed ? "opacity-55" : "opacity-100"
       }`}
     >

@@ -63,7 +63,7 @@ export function ShareBar({
   return (
     <div className="mx-auto mt-3 w-full max-w-[376px]">
       {receipt.isSample ? (
-        <p className="mb-2 text-center font-mono text-[11px] text-stone-600">
+        <p className="mb-2 text-center font-mono text-[11px] text-[var(--ink-secondary)] transition-colors duration-200 motion-reduce:transition-none">
           Previewing sample receipt — print yours above to share your own stats.
         </p>
       ) : null}
@@ -73,7 +73,7 @@ export function ShareBar({
           type="button"
           onClick={onDownloadPng}
           disabled={isLoading || isExporting}
-          className="col-span-2 inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-semibold tracking-tight text-[#F7F5EE] transition-colors hover:bg-[#B83B1D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+          className="col-span-2 inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--btn-primary-bg)] px-4 py-2.5 text-sm font-semibold tracking-tight text-[var(--btn-primary-text)] transition-colors duration-200 hover:bg-[var(--btn-primary-hover-bg)] hover:text-[var(--btn-primary-hover-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
         >
           {isExporting ? (
             <>
@@ -104,7 +104,7 @@ export function ShareBar({
               event.preventDefault();
             }
           }}
-          className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-stone-300 bg-[#F4F1EA] px-3.5 py-2.5 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-900 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826] ${
+          className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[var(--border-card)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-colors duration-200 hover:border-[var(--ink-primary)] hover:bg-[var(--bg-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] motion-reduce:transition-none ${
             isLoading ? "pointer-events-none opacity-60" : receipt.isSample ? "opacity-85" : ""
           }`}
         >
@@ -116,13 +116,13 @@ export function ShareBar({
           type="button"
           onClick={handleCopyLink}
           disabled={isLoading}
-          className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-stone-300 bg-[#F4F1EA] px-3.5 py-2.5 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-900 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94826] disabled:cursor-not-allowed disabled:opacity-60 ${
+          className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[var(--border-card)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-colors duration-200 hover:border-[var(--ink-primary)] hover:bg-[var(--bg-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none ${
             receipt.isSample ? "opacity-85" : ""
           }`}
         >
           {copied ? (
             <>
-              <Check className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+              <Check className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
               <span>Copied!</span>
             </>
           ) : (
@@ -137,7 +137,7 @@ export function ShareBar({
       {exportError ? (
         <p
           role="status"
-          className="mt-2.5 rounded-md border border-stone-300 bg-[#F4F1EA] px-3 py-2 text-center text-xs text-stone-700"
+          className="mt-2.5 rounded-md border border-[var(--border-card)] bg-[var(--bg-surface)] px-3 py-2 text-center text-xs text-[var(--ink-tertiary)]"
         >
           {exportError}
         </p>

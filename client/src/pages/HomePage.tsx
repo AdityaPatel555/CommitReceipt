@@ -5,6 +5,7 @@ import { Footer } from "../components/Footer";
 import { ReceiptCard } from "../components/ReceiptCard";
 import { ReceiptInput } from "../components/ReceiptInput";
 import { ShareBar } from "../components/ShareBar";
+import { ThemeToggle } from "../components/ThemeToggle";
 import { usePngExport } from "../hooks/usePngExport";
 import { useReceipt, type ValidTarget } from "../hooks/useReceipt";
 import { warmUpBackend } from "../lib/apiClient";
@@ -121,23 +122,27 @@ export function HomePage() {
           : "";
 
   return (
-    <main className="desk-backdrop min-h-screen px-4 py-6 sm:px-6 sm:py-10">
+    <main className="desk-backdrop min-h-screen px-4 py-5 transition-colors duration-200 motion-reduce:transition-none sm:px-6 sm:py-8">
       <div className="mx-auto max-w-5xl">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          <section className="lg:col-span-6 lg:pt-6">
-            <span className="inline-block rounded-full border border-stone-400/50 bg-[#F4F1EA] px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-stone-700">
-              100% FREE · PUBLIC GITHUB DATA
-            </span>
+        <header className="mb-5 flex flex-wrap items-center justify-between gap-2 sm:mb-6">
+          <span className="inline-block rounded-full border border-[var(--border-pill)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-[var(--ink-tertiary)] transition-colors duration-200 motion-reduce:transition-none sm:px-3 sm:text-[11px]">
+            100% FREE · PUBLIC GITHUB DATA
+          </span>
 
-            <h1 className="mt-4 text-3xl font-bold leading-[1.08] tracking-tight text-zinc-900 sm:text-5xl">
+          <ThemeToggle />
+        </header>
+
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+          <section className="lg:col-span-6 lg:pt-2">
+            <h1 className="text-3xl font-bold leading-[1.08] tracking-tight text-[var(--ink-primary)] transition-colors duration-200 motion-reduce:transition-none sm:text-5xl">
               Print your GitHub suffering.
             </h1>
 
-            <p className="mt-3.5 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
+            <p className="mt-3.5 max-w-xl text-base leading-relaxed text-[var(--ink-secondary)] transition-colors duration-200 motion-reduce:transition-none sm:text-lg">
               Paste any public GitHub username or repo URL to generate a
               brutally honest thermal-paper receipt of your late-night commits,
               caffeine debt, and{" "}
-              <span className="font-mono font-semibold text-zinc-900">
+              <span className="font-mono font-semibold text-[var(--ink-primary)]">
                 $0.00 MRR
               </span>
               .
@@ -158,7 +163,7 @@ export function HomePage() {
               }}
             />
 
-            <p className="mt-4 font-mono text-[11px] text-stone-600">
+            <p className="mt-4 font-mono text-[11px] text-[var(--ink-muted)] transition-colors duration-200 motion-reduce:transition-none">
               Zero login · Zero OAuth · Strictly public GitHub activity
             </p>
           </section>
@@ -171,7 +176,7 @@ export function HomePage() {
               aria-live="polite"
               className={
                 isLoading
-                  ? "mb-3 w-full max-w-[376px] rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-center shadow-md"
+                  ? "mb-3 w-full max-w-[376px] rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-center shadow-md dark:border-zinc-700 dark:bg-[#222227]"
                   : "sr-only"
               }
             >
@@ -190,7 +195,7 @@ export function HomePage() {
 
             <div
               ref={exportRef}
-              className="w-full max-w-[416px] rounded-xl bg-[#E8E4DA] p-4 sm:p-5"
+              className="w-full max-w-[416px] rounded-xl bg-transparent p-4 sm:p-5"
             >
               <ReceiptCard
                 receipt={receipt}
