@@ -3,7 +3,7 @@ import type { ReceiptData } from "@commitreceipt/shared";
 export const SAMPLE_RECEIPT: ReceiptData = {
   mode: "user",
   receiptNumber: "CR-8F4A",
-  generatedAt: "2026-12-07T23:42:00.000Z",
+  generatedAt: "1970-01-01T00:00:00.000Z",
   cached: false,
   isSample: true,
   dataSourceMode: "graphql+rest",

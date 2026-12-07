@@ -206,4 +206,111 @@ describe("Receipt API integration", () => {
     expect(JSON.stringify(receiptRes.body)).not.toContain(secretToken);
     expect(JSON.stringify(receiptRes.headers)).not.toContain(secretToken);
   });
+
+  it("returns consistent cached results across offsets in the same nearest-hour bucket for User and Repo modes", async () => {
+    const githubClient: GitHubClient = {
+      fetchUserActivity: vi.fn(async (username: string) => ({
+        profile: {
+          login: username,
+          name: "Boundary Dev",
+          type: "User",
+          html_url: `https://github.com/${username}`,
+          public_repos: 3,
+        },
+        repos: [
+          { name: "app", fork: false, stargazers_count: 10, language: "TypeScript" },
+        ],
+        events: [
+          {
+            type: "PushEvent",
+            // 18:45 UTC -> 23:45 in bucket -5 (-300 & -330), vs 00:45 in bucket -6 (-360)
+            created_at: "2026-12-07T18:45:00Z",
+            payload: { size: 5 },
+          },
+        ],
+        calendar: null,
+      })),
+      fetchRepoActivity: vi.fn(async (owner: string, repo: string) => ({
+        repo: {
+          name: repo,
+          full_name: `${owner}/${repo}`,
+          html_url: `https://github.com/${owner}/${repo}`,
+          stargazers_count: 100,
+          forks_count: 10,
+          open_issues_count: 2,
+          language: "TypeScript",
+        },
+        commits: [
+          {
+            sha: "boundary-sha",
+            commit: { author: { date: "2026-12-07T18:45:00Z" } },
+          },
+        ],
+        languages: { TypeScript: 2000 },
+      })),
+    };
+
+    const cache = new TtlCache<ReceiptData>();
+    const env = loadEnv({ NODE_ENV: "test", ALLOWED_ORIGIN: "http://localhost:5173" });
+    const app = createApp({ env, cache, githubClient });
+
+    // Warm User Mode with -330 (rounds to bucket -5 -> canonical -300)
+    const user330 = await request(app).get("/api/receipt/boundary?tzOffset=-330");
+    expect(user330.status).toBe(200);
+    expect(user330.headers["x-cache"]).toBe("MISS");
+    expect(user330.body.cached).toBe(false);
+    expect(
+      user330.body.metrics.find((m: { key: string }) => m.key === "afterMidnight")
+        ?.numericValue
+    ).toBe(0);
+
+    // Repeat with -300 -> cache HIT with identical metrics
+    const user300 = await request(app).get("/api/receipt/boundary?tzOffset=-300");
+    expect(user300.status).toBe(200);
+    expect(user300.headers["x-cache"]).toBe("HIT");
+    expect(user300.body.cached).toBe(true);
+    expect(user300.body.metrics).toEqual(user330.body.metrics);
+    expect(githubClient.fetchUserActivity).toHaveBeenCalledTimes(1);
+
+    // -360 uses bucket -6 -> cache MISS and classifies 18:45Z as 00:45 after midnight
+    const user360 = await request(app).get("/api/receipt/boundary?tzOffset=-360");
+    expect(user360.status).toBe(200);
+    expect(user360.headers["x-cache"]).toBe("MISS");
+    expect(
+      user360.body.metrics.find((m: { key: string }) => m.key === "afterMidnight")
+        ?.numericValue
+    ).toBe(5);
+    expect(githubClient.fetchUserActivity).toHaveBeenCalledTimes(2);
+
+    // Warm Repo Mode with -330, hit with -300, miss with -360
+    const repo330 = await request(app).get(
+      "/api/receipt/repo/acme/boundary?tzOffset=-330"
+    );
+    expect(repo330.status).toBe(200);
+    expect(repo330.headers["x-cache"]).toBe("MISS");
+    expect(
+      repo330.body.metrics.find((m: { key: string }) => m.key === "afterMidnight")
+        ?.numericValue
+    ).toBe(0);
+
+    const repo300 = await request(app).get(
+      "/api/receipt/repo/acme/boundary?tzOffset=-300"
+    );
+    expect(repo300.status).toBe(200);
+    expect(repo300.headers["x-cache"]).toBe("HIT");
+    expect(repo300.body.cached).toBe(true);
+    expect(repo300.body.metrics).toEqual(repo330.body.metrics);
+    expect(githubClient.fetchRepoActivity).toHaveBeenCalledTimes(1);
+
+    const repo360 = await request(app).get(
+      "/api/receipt/repo/acme/boundary?tzOffset=-360"
+    );
+    expect(repo360.status).toBe(200);
+    expect(repo360.headers["x-cache"]).toBe("MISS");
+    expect(
+      repo360.body.metrics.find((m: { key: string }) => m.key === "afterMidnight")
+        ?.numericValue
+    ).toBe(1);
+    expect(githubClient.fetchRepoActivity).toHaveBeenCalledTimes(2);
+  });
 });

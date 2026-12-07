@@ -3,6 +3,7 @@ import type { ReceiptData } from "@commitreceipt/shared";
 import {
   buildRepoCacheKey,
   buildUserCacheKey,
+  getCanonicalTimezoneOffsetMinutes,
   type TtlCache,
 } from "../services/cacheService.js";
 import type { GitHubClient } from "../services/githubClient.js";
@@ -40,6 +41,8 @@ export function createReceiptRouter({
           req.params.repo
         );
         const tzOffset = validateTzOffset(req.query.tzOffset);
+        const canonicalTzOffsetMinutes =
+          getCanonicalTimezoneOffsetMinutes(tzOffset);
         const cacheKey = buildRepoCacheKey(owner, repo, tzOffset);
 
         const cached = cache.get(cacheKey);
@@ -51,7 +54,7 @@ export function createReceiptRouter({
         }
 
         const bundle = await githubClient.fetchRepoActivity(owner, repo);
-        const receipt = calculateRepoReceipt(bundle, tzOffset);
+        const receipt = calculateRepoReceipt(bundle, canonicalTzOffsetMinutes);
         cache.set(cacheKey, receipt);
 
         res.setHeader("X-Cache", "MISS");
@@ -73,6 +76,8 @@ export function createReceiptRouter({
       try {
         const username = validateUsername(req.params.username);
         const tzOffset = validateTzOffset(req.query.tzOffset);
+        const canonicalTzOffsetMinutes =
+          getCanonicalTimezoneOffsetMinutes(tzOffset);
         const cacheKey = buildUserCacheKey(username, tzOffset);
 
         const cached = cache.get(cacheKey);
@@ -84,7 +89,7 @@ export function createReceiptRouter({
         }
 
         const bundle = await githubClient.fetchUserActivity(username);
-        const receipt = calculateUserReceipt(bundle, tzOffset);
+        const receipt = calculateUserReceipt(bundle, canonicalTzOffsetMinutes);
         cache.set(cacheKey, receipt);
 
         res.setHeader("X-Cache", "MISS");

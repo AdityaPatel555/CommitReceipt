@@ -114,6 +114,13 @@ export function getTimezoneBucketHours(tzOffsetMinutes: number): number {
   return Object.is(bucket, -0) ? 0 : bucket;
 }
 
+export function getCanonicalTimezoneOffsetMinutes(
+  tzOffsetMinutes: number
+): number {
+  const canonical = getTimezoneBucketHours(tzOffsetMinutes) * 60;
+  return Object.is(canonical, -0) ? 0 : canonical;
+}
+
 export function buildUserCacheKey(
   username: string,
   tzOffsetMinutes: number

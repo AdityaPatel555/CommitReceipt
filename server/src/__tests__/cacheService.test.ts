@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   buildRepoCacheKey,
   buildUserCacheKey,
+  getCanonicalTimezoneOffsetMinutes,
   getTimezoneBucketHours,
   TtlCache,
 } from "../services/cacheService.js";
@@ -48,12 +49,42 @@ describe("cacheService", () => {
   });
 
   it("normalizes cache keys lowercase and buckets timezone offset to whole hours", () => {
+    expect(getTimezoneBucketHours(-300)).toBe(-5);
     expect(getTimezoneBucketHours(-330)).toBe(-5);
     expect(getTimezoneBucketHours(-331)).toBe(-6);
+    expect(getTimezoneBucketHours(-360)).toBe(-6);
     expect(getTimezoneBucketHours(-0)).toBe(0);
+    expect(getTimezoneBucketHours(300)).toBe(5);
+    expect(getTimezoneBucketHours(329)).toBe(5);
+    expect(getTimezoneBucketHours(330)).toBe(6);
+
+    expect(getCanonicalTimezoneOffsetMinutes(-300)).toBe(-300);
+    expect(getCanonicalTimezoneOffsetMinutes(-330)).toBe(-300);
+    expect(getCanonicalTimezoneOffsetMinutes(-360)).toBe(-360);
+    expect(getCanonicalTimezoneOffsetMinutes(-15)).toBe(0);
+    expect(Object.is(getCanonicalTimezoneOffsetMinutes(-0), -0)).toBe(false);
+    expect(getCanonicalTimezoneOffsetMinutes(300)).toBe(300);
+    expect(getCanonicalTimezoneOffsetMinutes(329)).toBe(300);
+    expect(getCanonicalTimezoneOffsetMinutes(330)).toBe(360);
+
+    expect(buildUserCacheKey("TorValds", -300)).toBe("user:torvalds:tz-5");
+    expect(buildUserCacheKey("TorValds", -330)).toBe("user:torvalds:tz-5");
+    expect(buildUserCacheKey("TorValds", -360)).toBe("user:torvalds:tz-6");
     expect(buildUserCacheKey("TorValds", 0)).toBe("user:torvalds:tz0");
+    expect(buildRepoCacheKey("Facebook", "React", -300)).toBe(
+      "repo:facebook/react:tz-5"
+    );
+    expect(buildRepoCacheKey("Facebook", "React", -330)).toBe(
+      "repo:facebook/react:tz-5"
+    );
+    expect(buildRepoCacheKey("Facebook", "React", -360)).toBe(
+      "repo:facebook/react:tz-6"
+    );
     expect(buildRepoCacheKey("Facebook", "React", 300)).toBe(
       "repo:facebook/react:tz5"
+    );
+    expect(buildRepoCacheKey("Facebook", "React", 330)).toBe(
+      "repo:facebook/react:tz6"
     );
   });
 });

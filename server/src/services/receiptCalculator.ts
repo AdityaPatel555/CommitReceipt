@@ -4,6 +4,7 @@ import type {
   ReceiptMetricItem,
 } from "@commitreceipt/shared";
 import { selectDiagnosis } from "../utils/diagnosisEngine.js";
+import { getCanonicalTimezoneOffsetMinutes } from "./cacheService.js";
 import type {
   GitHubContributionCalendar,
   GitHubLanguageMap,
@@ -209,6 +210,8 @@ export function calculateUserReceipt(
   tzOffsetMinutes: number,
   now: Date = new Date()
 ): ReceiptData {
+  const canonicalTzOffsetMinutes =
+    getCanonicalTimezoneOffsetMinutes(tzOffsetMinutes);
   const nonForkRepos = bundle.repos.filter((repo) => !repo.fork);
   const primaryRepos = nonForkRepos.length > 0 ? nonForkRepos : bundle.repos;
 
@@ -225,7 +228,10 @@ export function calculateUserReceipt(
   const eventDateKeys: string[] = [];
 
   for (const event of bundle.events) {
-    const localParts = toLocalTimeParts(event.created_at, tzOffsetMinutes);
+    const localParts = toLocalTimeParts(
+      event.created_at,
+      canonicalTzOffsetMinutes
+    );
     if (localParts) {
       eventDateKeys.push(localParts.dateKey);
     }
@@ -334,8 +340,8 @@ export function calculateUserReceipt(
   ];
 
   const dataScopeNote = hasCalendar
-    ? "PUBLIC GITHUB DATA · 12MO + 90D EVENTS"
-    : "PUBLIC GITHUB DATA · LAST 90D EVENTS";
+    ? "UP TO 100 RECENTLY UPDATED PUBLIC REPOS · 12MO GRAPHQL CALENDAR + RECENT REST EVENTS · LOCAL TIMES USE NEAREST-HOUR TIMEZONE BUCKETS"
+    : "UP TO 100 RECENTLY UPDATED PUBLIC REPOS · RECENT REST EVENT HISTORY ONLY · LOCAL TIMES USE NEAREST-HOUR TIMEZONE BUCKETS";
 
   return {
     mode: "user",
@@ -369,6 +375,8 @@ export function calculateRepoReceipt(
   tzOffsetMinutes: number,
   now: Date = new Date()
 ): ReceiptData {
+  const canonicalTzOffsetMinutes =
+    getCanonicalTimezoneOffsetMinutes(tzOffsetMinutes);
   const { repo, commits, languages } = bundle;
   const starsEarned = Math.max(0, repo.stargazers_count);
   const forks = Math.max(0, repo.forks_count);
@@ -382,7 +390,7 @@ export function calculateRepoReceipt(
   for (const commit of commits) {
     const timestamp =
       commit.commit.author?.date ?? commit.commit.committer?.date;
-    const localParts = toLocalTimeParts(timestamp, tzOffsetMinutes);
+    const localParts = toLocalTimeParts(timestamp, canonicalTzOffsetMinutes);
     if (!localParts) {
       continue;
     }
@@ -484,7 +492,8 @@ export function calculateRepoReceipt(
     generatedAt: now.toISOString(),
     cached: false,
     dataSourceMode: "rest-only",
-    dataScopeNote: "PUBLIC REPO · LAST 100 COMMITS",
+    dataScopeNote:
+      "PUBLIC REPO DATA · LAST 100 COMMITS · LOCAL TIMES USE NEAREST-HOUR TIMEZONE BUCKETS",
     subject: {
       displayName: repo.full_name,
       handle: repo.full_name,

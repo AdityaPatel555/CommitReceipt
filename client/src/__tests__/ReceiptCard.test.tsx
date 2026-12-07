@@ -4,11 +4,23 @@ import { describe, expect, it } from "vitest";
 import { ReceiptCard } from "../components/ReceiptCard";
 import { SAMPLE_RECEIPT } from "../lib/sampleReceipt";
 
+function formatExpectedLocalDate(isoString: string): string {
+  const parsed = new Date(isoString);
+  const yyyy = parsed.getFullYear();
+  const mm = String(parsed.getMonth() + 1).padStart(2, "0");
+  const dd = String(parsed.getDate()).padStart(2, "0");
+  const hh = String(parsed.getHours()).padStart(2, "0");
+  const min = String(parsed.getMinutes()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd} ${hh}:${min}`;
+}
+
 describe("ReceiptCard", () => {
-  it("renders sample receipt with badge, metrics, barcode SVG, watermark, and zero img tags", () => {
+  it("renders sample receipt with badge, SAMPLE PREVIEW date, metrics, barcode SVG, watermark, and zero img tags", () => {
     const { container } = render(<ReceiptCard receipt={SAMPLE_RECEIPT} />);
 
     expect(screen.getByText("*** SAMPLE RECEIPT ***")).toBeInTheDocument();
+    expect(screen.getByText("DATE: SAMPLE PREVIEW")).toBeInTheDocument();
+    expect(screen.queryByText(/1970-01-01|2026-12-07/)).not.toBeInTheDocument();
     expect(screen.getByText("COMMITRECEIPT.LABS")).toBeInTheDocument();
     expect(screen.getByText("CUSTOMER: @torvalds")).toBeInTheDocument();
     expect(screen.getByText("TOTAL MRR")).toBeInTheDocument();
@@ -60,9 +72,38 @@ describe("ReceiptCard", () => {
     render(<ReceiptCard receipt={repoReceipt} />);
 
     expect(screen.queryByText("*** SAMPLE RECEIPT ***")).not.toBeInTheDocument();
+    expect(
+      screen.getByText(
+        `DATE: ${formatExpectedLocalDate("2026-12-07T20:15:00.000Z")}`
+      )
+    ).toBeInTheDocument();
     expect(screen.getByText("REPO: facebook/react")).toBeInTheDocument();
     expect(screen.getByText("FORKS")).toBeInTheDocument();
     expect(screen.getByText("47,000")).toBeInTheDocument();
     expect(screen.getByText("100+")).toBeInTheDocument();
+  });
+
+  it("renders a neutral fallback instead of a fabricated date when a real receipt has an invalid timestamp", () => {
+    const invalidDateReceipt: ReceiptData = {
+      ...SAMPLE_RECEIPT,
+      isSample: false,
+      generatedAt: "not-a-valid-timestamp",
+    };
+
+    const { rerender } = render(<ReceiptCard receipt={invalidDateReceipt} />);
+    expect(screen.getByText("DATE: UNAVAILABLE")).toBeInTheDocument();
+    expect(screen.queryByText(/2026-12-07/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/\d{4}-\d{2}-\d{2}/)).not.toBeInTheDocument();
+
+    rerender(
+      <ReceiptCard
+        receipt={{
+          ...invalidDateReceipt,
+          generatedAt: "   ",
+        }}
+      />
+    );
+    expect(screen.getByText("DATE: UNAVAILABLE")).toBeInTheDocument();
+    expect(screen.queryByText(/\d{4}-\d{2}-\d{2}/)).not.toBeInTheDocument();
   });
 });

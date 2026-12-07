@@ -38,9 +38,13 @@ const TOP_SAWTOOTH_PATH = buildTopSawtoothPath();
 const BOTTOM_SAWTOOTH_PATH = buildBottomSawtoothPath();
 
 function formatReceiptTimestamp(isoString: string): string {
-  const parsed = new Date(isoString);
+  const trimmed = isoString.trim();
+  if (!trimmed) {
+    return "UNAVAILABLE";
+  }
+  const parsed = new Date(trimmed);
   if (Number.isNaN(parsed.getTime())) {
-    return "2026-12-07 23:42";
+    return "UNAVAILABLE";
   }
   const yyyy = parsed.getFullYear();
   const mm = String(parsed.getMonth() + 1).padStart(2, "0");
@@ -55,7 +59,9 @@ export function ReceiptCard({
   dimmed = false,
   animateKey,
 }: ReceiptCardProps) {
-  const formattedDate = formatReceiptTimestamp(receipt.generatedAt);
+  const formattedDate = receipt.isSample
+    ? "SAMPLE PREVIEW"
+    : formatReceiptTimestamp(receipt.generatedAt);
 
   return (
     <article

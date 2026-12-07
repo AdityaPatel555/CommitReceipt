@@ -118,6 +118,14 @@ Run from repository root:
 
 ---
 
+## Data Scope & Timezone Bucketing
+
+- **Nearest-Hour Timezone Bucketing:** Both User Mode and Repo Mode normalize `tzOffset` (integer minutes in `[-720, 840]`) to the nearest whole-hour bucket (`getTimezoneBucketHours(tzOffset) * 60`) before computing local-time classifications (`AFTER MIDNIGHT (00-05)`, `WEEKEND COMMITS`, and local calendar dates/streaks). Using the same canonical bucket offset for both cache keys and metric calculations preserves 6-hour cache reuse across nearby offsets (e.g. `-300` and `-330` both map to bucket `-5` / `-300` minutes) while guaranteeing identical cached outputs.
+- **User Mode Scope:** Reads public profile metadata and up to **100 recently updated public repositories** (`type=owner`, excluding forks when non-fork repos exist). When `GITHUB_TOKEN` is set, 12-month commit totals and streak come from GitHub's GraphQL `contributionCalendar` and late-night/weekend stats come from recent public REST events (up to 2 pages of 100 events). Without `GITHUB_TOKEN`, REST-only fallback metrics reflect recent public REST event history only, not complete lifetime GitHub activity.
+- **Repo Mode Scope:** Reads public repository metadata, language byte breakdown, and up to the **last 100 commits** (`per_page=100`).
+
+---
+
 ## Zero-Cost Deployment (Render + Vercel)
 
 > Keep **Root Directory** set to the repository root (`.`) on both Render and Vercel so npm workspaces (`@commitreceipt/shared`) resolve properly.
