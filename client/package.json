@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@commitreceipt/shared": "*",
+    "@vercel/analytics": "^2.0.1",
     "html-to-image": "^1.11.11",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
