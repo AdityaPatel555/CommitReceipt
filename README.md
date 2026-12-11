@@ -81,4 +81,4 @@ That's it! Open `http://localhost:5173` in your browser (the local API runs on `
 
 ---
 
-Made by [Aditya Patel](https://aditya-patel-portfolio-jvsl.onrender.com/) · Built with React, TypeScript, Express, and too much coffee.
+Made by [boopbit.me](https://boopbit.me/) · Built with React, TypeScript, Express, and too much coffee.

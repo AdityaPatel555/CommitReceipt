@@ -34,7 +34,7 @@ describe("App routing, Footer attribution, and LabsPage", () => {
     ).toBeInTheDocument();
 
     const portfolioLink = screen.getByRole("link", {
-      name: /more work by aditya/i,
+      name: /more work by boopbit\.me/i,
     });
     expect(portfolioLink).toHaveAttribute("href", DEFAULT_PORTFOLIO_URL);
     expect(portfolioLink).toHaveAttribute("target", "_blank");
@@ -62,7 +62,7 @@ describe("App routing, Footer attribution, and LabsPage", () => {
     expect(screen.queryByText("HandoffPage")).not.toBeInTheDocument();
 
     const portfolioLink = screen.getByRole("link", {
-      name: /explore aditya's personal portfolio website/i,
+      name: /explore boopbit\.me's personal portfolio website/i,
     });
     expect(portfolioLink).toHaveAttribute("href", DEFAULT_PORTFOLIO_URL);
     expect(portfolioLink).toHaveAttribute("target", "_blank");

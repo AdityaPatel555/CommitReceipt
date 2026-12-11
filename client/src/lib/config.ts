@@ -1,5 +1,4 @@
-export const DEFAULT_PORTFOLIO_URL =
-  "https://aditya-patel-portfolio-jvsl.onrender.com/";
+export const DEFAULT_PORTFOLIO_URL = "https://boopbit.me/";
 export const DEFAULT_GITHUB_REPO_URL =
   "https://github.com/AdityaPatel555/CommitReceipt";
 
@@ -19,7 +18,7 @@ export function buildAppConfig(env: Partial<ImportMetaEnv>) {
     apiBaseUrl: (env.VITE_API_BASE_URL ?? "").replace(/\/+$/, ""),
     watermarkDomain:
       env.VITE_APP_WATERMARK_DOMAIN?.trim() || "commit-receipt.vercel.app",
-    makerName: env.VITE_MAKER_NAME?.trim() || "Aditya",
+    makerName: env.VITE_MAKER_NAME?.trim() || "boopbit.me",
     makerXHandle: env.VITE_MAKER_X_HANDLE?.trim() || "",
     portfolioUrl: resolveHttpUrl(configuredPortfolio, DEFAULT_PORTFOLIO_URL),
     githubRepoUrl: resolveHttpUrl(
